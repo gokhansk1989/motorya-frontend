@@ -5,6 +5,7 @@ import { ChevronRight, PackageSearch } from 'lucide-react';
 import { CategoryIcon as CatIcon } from '@/components/icons/CategoryIcons';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { jsonLdHtml } from '@/lib/jsonLd';
+import { MARKA_ICERIK } from '@/lib/markaIcerik';
 import { SSR_API_URL } from '@/lib/apiBase';
 import { robotsIcinIlanSayisi } from '@/lib/seoRobots';
 import { formatPrice } from '@/lib/utils';
@@ -139,9 +140,17 @@ export default async function CategoryBrandPage({ params }: Props) {
     url: `https://motorya.com.tr/kategori/${slug}/marka/${brandSlug}`,
   };
 
+  const rehber = MARKA_ICERIK[`${slug}/${brandSlug}`];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      {rehber && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml({
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: rehber.sss.map(q => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })),
+        }) }} />
+      )}
       <div className="m-wrap" style={{ paddingTop: 28, paddingBottom: 64 }}>
         {/* Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--ink-3)', fontSize: 12.5, marginBottom: 20, flexWrap: 'wrap' }}>
@@ -220,6 +229,22 @@ export default async function CategoryBrandPage({ params }: Props) {
               );
             })}
           </div>
+        )}
+
+        {rehber && (
+          <section style={{ marginTop: 40, maxWidth: 760 }}>
+            <h2 className="m-display" style={{ fontSize: 22, margin: '0 0 14px' }}>İkinci el {brand.name} {category.name.toLocaleLowerCase('tr')} alırken</h2>
+            {rehber.giris.map((p, i) => (
+              <p key={i} style={{ color: 'var(--ink-2)', fontSize: 15, lineHeight: 1.7, margin: '0 0 14px' }}>{p}</p>
+            ))}
+            <h2 className="m-display" style={{ fontSize: 20, margin: '28px 0 10px' }}>Sıkça sorulanlar</h2>
+            {rehber.sss.map(q => (
+              <details key={q.soru} style={{ borderBottom: '1px solid var(--line-soft)', padding: '12px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>{q.soru}</summary>
+                <p style={{ color: 'var(--ink-2)', fontSize: 14.5, lineHeight: 1.65, margin: '8px 0 0' }}>{q.cevap}</p>
+              </details>
+            ))}
+          </section>
         )}
       </div>
     </>
