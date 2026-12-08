@@ -31,6 +31,7 @@ export function KirpilmisGorsel({
   className,
   style,
   loading,
+  fetchPriority,
 }: {
   src: string;
   alt: string;
@@ -38,6 +39,7 @@ export function KirpilmisGorsel({
   className?: string;
   style?: CSSProperties;
   loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }) {
   if (!kadraj) {
     // Kadraj yok: fotoğrafın tamamı, bugünkü davranışın aynısı.
@@ -47,6 +49,7 @@ export function KirpilmisGorsel({
         alt={alt}
         className={className}
         loading={loading}
+        fetchPriority={fetchPriority}
         style={{ width: '100%', height: '100%', objectFit: 'cover', ...style }}
       />
     );
@@ -61,6 +64,7 @@ export function KirpilmisGorsel({
         alt={alt}
         className={className}
         loading={loading}
+        fetchPriority={fetchPriority}
         style={{
           position: 'absolute',
           width: `${100 / w}%`,

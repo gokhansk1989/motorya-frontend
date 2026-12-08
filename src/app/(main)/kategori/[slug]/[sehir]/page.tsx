@@ -235,7 +235,7 @@ export default async function CityListingPage({ params }: { params: Promise<{ sl
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16 }}>
-            {listings.map(l => (<ListingCard key={l.id} listing={l as any} />))}
+            {listings.map((l, i) => (<ListingCard key={l.id} listing={l as any} sira={i} />))}
           </div>
         )}
 

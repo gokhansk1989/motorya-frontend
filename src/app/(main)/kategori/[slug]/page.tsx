@@ -293,10 +293,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         ) : (
           <>
+            {/* Kart başlıkları h3; h1'den doğrudan h3'e atlamasın (erişilebilirlik) */}
+            <h2 className="sr-only">{category.name} ilanları</h2>
             <div className="m-listing-grid m-listing-grid--sonuc">
               {listings.map((listing, i) => (
                 <React.Fragment key={listing.id}>
-                  <ListingCard listing={listing as any} />
+                  <ListingCard listing={listing as any} sira={i} />
                   {(i + 1) % 8 === 0 && (
                     <div style={{ gridColumn: '1/-1' }}>
                       <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_LISTING ?? ''} format="auto" />

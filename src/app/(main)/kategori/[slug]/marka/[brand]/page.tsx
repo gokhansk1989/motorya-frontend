@@ -201,7 +201,7 @@ export default async function CategoryBrandPage({ params }: Props) {
           </div>
         ) : (
           <div className="m-listing-grid">
-            {listings.map((listing: any) => {
+            {listings.map((listing: any, sira: number) => {
               const listingSlug = listing.slug ?? `${listing.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${listing.id.slice(-6)}`;
               return (
                 <Link key={listing.id} href={`/ilan/${listingSlug}`} style={{ textDecoration: 'none' }}>
@@ -210,7 +210,12 @@ export default async function CategoryBrandPage({ params }: Props) {
                       {listing.images?.[0] ? (
                         <Image src={listing.images[0].url} alt={listing.title} fill
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
-                          style={{ objectFit: 'cover' }} loading="lazy" />
+                          style={{ objectFit: 'cover' }}
+                          // İlk satır ekranın üstünde: lazy yüklenince mobilde LCP
+                          // görseli geç iniyordu (PageSpeed LCP 4,8 sn).
+                          loading={sira < 4 ? 'eager' : 'lazy'}
+                          preload={sira === 0}
+                          fetchPriority={sira === 0 ? 'high' : undefined} />
                       ) : (
                         <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}><CatIcon slug={slug} size={48} /></div>
                       )}

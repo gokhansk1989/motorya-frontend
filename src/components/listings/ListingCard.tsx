@@ -30,7 +30,15 @@ function ConditionPill({ condition }: { condition: string }) {
   );
 }
 
-export function ListingCard({ listing }: { listing: Listing }) {
+/**
+ * `sira`: sayfanın ilk ekranındaki kartlar için. Verilirse ilk 4 kart
+ * lazy yüklenmez ve belirme animasyonu oynatmaz (opaklık 0'dan başlayan
+ * animasyon LCP'yi geciktiriyordu); ilk kartın görseli yüksek öncelikli.
+ * Kategori sayfasında PageSpeed mobil LCP 4,8 sn idi.
+ */
+export function ListingCard({ listing, sira }: { listing: Listing; sira?: number }) {
+  const ustte = sira !== undefined && sira < 4;
+  const ilk = sira === 0;
   const { user } = useAuthStore();
   const toggle = useToggleFavorite();
   const favIds = useFavoriteIds();
@@ -44,7 +52,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
   const kapakKadraji = kadrajOku((listing as any).images?.[0]?.crop);
 
   return (
-    <article className="m-card m-fade-up">
+    <article className={ustte ? 'm-card' : 'm-card m-fade-up'}>
       <Link href={`/ilan/${listing.slug ?? listing.id}`} style={{ display: 'block', textDecoration: 'none' }}>
         <div className="m-card-media">
           {thumb ? (
@@ -54,9 +62,10 @@ export function ListingCard({ listing }: { listing: Listing }) {
                  kullaniyor ve kadraj icin gereken olcek/kaydirma ile
                  cakisiyor. Yuklenen dosyalar zaten 1920 px WebP'ye
                  indirgenmis durumda. */
-              <KirpilmisGorsel src={thumb} alt={listing.title} kadraj={kapakKadraji} loading="lazy" />
+              <KirpilmisGorsel src={thumb} alt={listing.title} kadraj={kapakKadraji} loading={ustte ? 'eager' : 'lazy'} fetchPriority={ilk ? 'high' : undefined} />
             ) : (
-              <Image src={thumb} alt={listing.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px" className="m-card-img-contain" style={{ objectFit: 'contain' }} />
+              <Image src={thumb} alt={listing.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px" className="m-card-img-contain" style={{ objectFit: 'contain' }}
+                loading={ustte ? 'eager' : undefined} preload={ilk} fetchPriority={ilk ? 'high' : undefined} />
             )
           ) : (
             <div style={{
