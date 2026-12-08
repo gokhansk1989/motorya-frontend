@@ -44,6 +44,9 @@ export async function generateMetadata({ params }: Props) {
     title: post.title,
     description: post.excerpt,
     keywords: post.tags?.join(', '),
+    // Kendi canonical'i olmazsa blog/layout.tsx'teki /blog miras kaliyordu:
+    // 51 yazinin hepsi Google'a "asil sayfam /blog" diyordu.
+    alternates: { canonical: `https://motorya.com.tr/blog/${post.slug}` },
     authors: [{ name: post.author }],
     openGraph: {
       title: post.title, description: post.excerpt,

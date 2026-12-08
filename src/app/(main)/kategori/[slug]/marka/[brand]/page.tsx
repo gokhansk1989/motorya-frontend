@@ -23,7 +23,11 @@ async function getCategory(slug: string) {
       console.error(`[kategori/${slug}/marka] category fetch failed: ${res.status}`);
       return null;
     }
-    return await res.json();
+    // API { category, children } donduruyor; bu sayfa dogrudan
+    // category.name/id okuyordu, ikisi de undefined geliyordu: baslik
+    // genel kaliyor, ilanlar kategoriye gore suzulmuyordu.
+    const j = await res.json();
+    return j?.category ?? j;
   } catch (err) {
     console.error(`[kategori/${slug}/marka] category fetch error:`, err);
     return null;
@@ -96,6 +100,8 @@ export async function generateMetadata({ params }: Props) {
     description,
     keywords: `${brandName} ${catName} ikinci el, ${brandName} ${catName.toLowerCase()} fiyatları, ikinci el ${brandName}`,
     robots: robotsIcinIlanSayisi(total),
+    // Kok layout'un canonical'i (ana sayfa) miras kaliyordu.
+    alternates: { canonical: `https://motorya.com.tr/kategori/${slug}/marka/${brandSlug}` },
     openGraph: { title: socialTitle, description, url: `https://motorya.com.tr/kategori/${slug}/marka/${brandSlug}` },
   };
 }

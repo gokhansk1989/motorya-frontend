@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     // Marka soneki kök layout'taki title template'i tarafından eklenir.
     title: page.title,
+    alternates: { canonical: `https://motorya.com.tr/sayfa/${slug}` },
     description: page.content.slice(0, 160).replace(/[#*`]/g, ''),
   };
 }

@@ -177,6 +177,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Marka × L1 kategori sayfaları — yalnızca ilan barındıranlar.
+  // "Rev'it mont ikinci el" gibi aramalar rekabeti az, alıcı niyeti yüksek.
+  const markaYollari = (await Promise.all(
+    l1Cats.filter(c => populatedCatSlugs.has(c.slug)).map(async c => {
+      try {
+        const res = await fetch(`${API}/listings/meta/brands-by-category/${c.slug}`, { next: { revalidate: 3600 } });
+        if (!res.ok) return [];
+        const brands: { slug: string; listingCount?: number }[] = await res.json();
+        return brands.filter(b => (b.listingCount ?? 0) > 0).map(b => `${c.slug}/marka/${b.slug}`);
+      } catch { return []; }
+    }),
+  )).flat();
+  const brandPages: MetadataRoute.Sitemap = markaYollari.map(path => ({
+    url: `${BASE_URL}/kategori/${path}`,
+    lastModified: new Date(),
+    changeFrequency: 'daily' as const,
+    priority: 0.7,
+  }));
+
   // Blog yazıları
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(p => ({
     url: `${BASE_URL}/blog/${p.slug}`,
@@ -198,6 +217,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...kategoriDizini,
     ...l1Pages,
     ...l2Pages,
+    ...brandPages,
     ...cityPages,
     ...blogPages,
     ...listingPages,
