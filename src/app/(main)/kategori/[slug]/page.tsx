@@ -30,6 +30,24 @@ interface Listing {
   images?: { url: string }[]; city?: string; condition: string;
 }
 
+/**
+ * Bu kategoride ilanı olan şehirler. Sayfa önceden 81 şehrin hepsine
+ * bağlantı veriyordu; çoğu boş ve noindex. Googlebot son iki haftada boş
+ * şehir sayfalarını 559 kez tararken kategori sayfalarını bir elin
+ * parmakları kadar taradı: tarama bütçesi boş sayfalara gidiyordu.
+ */
+async function ilanliSehirler(slug: string): Promise<Set<string>> {
+  try {
+    const res = await fetch(`${SSR_API_URL}/listings/meta/facets?categorySlug=${slug}`, { next: { revalidate: 300 } });
+    if (!res.ok) return new Set();
+    const j = await res.json();
+    return new Set(((j.cities ?? []) as { value: string; count: number }[])
+      .filter(c => c.count > 0).map(c => c.value.toLocaleLowerCase('tr')));
+  } catch {
+    return new Set();
+  }
+}
+
 async function fetchCategoryData(slug: string): Promise<CategoryData | null> {
   try {
     const res = await fetch(`${SSR_API_URL}/listings/meta/category/${slug}`, { next: { revalidate: 60 } });
@@ -116,9 +134,10 @@ function conditionLabel(c: string) {
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [catData, l1Categories] = await Promise.all([
+  const [catData, l1Categories, doluSehirler] = await Promise.all([
     fetchCategoryData(slug),
     fetchAllL1Categories(),
+    ilanliSehirler(slug),
   ]);
 
   // Gecersiz kategori slug'i (orn. /kategori/media — bot/eski index)
@@ -160,6 +179,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   };
 
   const rehber = KATEGORI_ICERIK[slug];
+  const sehirLinkleri = CITIES.filter(([, ad]) => doluSehirler.has(ad.toLocaleLowerCase('tr')));
 
   return (
     <>
@@ -296,20 +316,20 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </>
         )}
 
-        {/* Şehir linkleri — uzun kuyruk SEO */}
-        <div style={{ marginTop: 48, marginBottom: 32 }}>
+        {/* Şehir linkleri — yalnızca ilanı olan şehirler */}
+        {sehirLinkleri.length > 0 && <div style={{ marginTop: 48, marginBottom: 32 }}>
           <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 12 }}>
             Şehre Göre {category.name}
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {CITIES.map(([citySlug, cityName]) => (
+            {sehirLinkleri.map(([citySlug, cityName]) => (
               <Link key={citySlug} href={`/kategori/${slug}/${citySlug}`} className="m-chip"
                 style={{ height: 32, fontSize: 12.5, textDecoration: 'none' }}>
                 {cityName}
               </Link>
             ))}
           </div>
-        </div>
+        </div>}
 
         {rehber && (
           <section style={{ marginTop: 40, maxWidth: 760 }}>
