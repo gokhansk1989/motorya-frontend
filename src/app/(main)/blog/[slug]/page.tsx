@@ -5,6 +5,7 @@ import { AdSlot } from '@/components/ui/AdSlot';
 import { jsonLdHtml } from '@/lib/jsonLd';
 import { SSR_API_URL } from '@/lib/apiBase';
 import { OkunmaSayaci } from '@/components/blog/OkunmaSayaci';
+import { BlogIlanKutusu } from '@/components/blog/BlogIlanKutusu';
 
 const API = SSR_API_URL;
 
@@ -170,11 +171,12 @@ export default async function BlogPostPage({ params }: Props) {
               <Tag size={15} style={{ color: 'var(--ink-3)' }} />
               {(post.tags ?? []).map((tag: string) => <span key={tag} className="m-chip" style={{ height: 30, fontSize: 12 }}>#{tag}</span>)}
             </div>
+            <BlogIlanKutusu baslik={post.title} etiketler={post.tags ?? []} />
             <div className="m-surface-2" style={{ padding: '28px 32px', marginTop: 36, borderRadius: 'var(--radius-l)' }}>
-              <h3 className="m-display" style={{ fontSize: 20, margin: '0 0 10px' }}>İkinci el ekipman arıyor musun?</h3>
-              <p style={{ color: 'var(--ink-2)', fontSize: 14.5, marginBottom: 20 }}>Motorya'da binlerce ikinci el motosiklet ekipmanı seni bekliyor. E-posta doğrulamalı üyeler, ücretsiz ilan.</p>
-              <Link href="/" className="m-btn m-btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', gap: 8, alignItems: 'center', height: 44, padding: '0 24px', borderRadius: 8 }}>
-                İlanları Gör <ArrowRight size={16} />
+              <h3 className="m-display" style={{ fontSize: 20, margin: '0 0 10px' }}>Garajında kullanmadığın ekipman mı var?</h3>
+              <p style={{ color: 'var(--ink-2)', fontSize: 14.5, marginBottom: 20 }}>Kask, mont, eldiven ve parça: ikinci el motosiklet ekipmanını Motorya'da al ya da sat. E-posta doğrulamalı üyeler, ücretsiz ilan.</p>
+              <Link href="/ilan-ver" className="m-btn m-btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', gap: 8, alignItems: 'center', height: 44, padding: '0 24px', borderRadius: 8 }}>
+                Ücretsiz İlan Ver <ArrowRight size={16} />
               </Link>
             </div>
           </article>

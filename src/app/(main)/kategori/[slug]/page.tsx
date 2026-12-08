@@ -9,6 +9,7 @@ import { AdSlot } from '@/components/ui/AdSlot';
 import { CategoryIcon as CatIcon } from '@/components/icons/CategoryIcons';
 import { CITIES } from '@/lib/cities';
 import { jsonLdHtml } from '@/lib/jsonLd';
+import { KATEGORI_ICERIK } from '@/lib/kategoriIcerik';
 import { SSR_API_URL } from '@/lib/apiBase';
 import { robotsIcinIlanSayisi } from '@/lib/seoRobots';
 
@@ -158,9 +159,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     }),
   };
 
+  const rehber = KATEGORI_ICERIK[slug];
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      {rehber && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml({
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: rehber.sss.map(q => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })),
+        }) }} />
+      )}
       <div className="m-wrap" style={{ paddingBottom: 48 }}>
 
         {/* Breadcrumb */}
@@ -302,13 +311,29 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
 
+        {rehber && (
+          <section style={{ marginTop: 40, maxWidth: 760 }}>
+            <h2 className="m-display" style={{ fontSize: 22, margin: '0 0 14px' }}>{rehber.baslik}</h2>
+            {rehber.paragraflar.map((p, i) => (
+              <p key={i} style={{ color: 'var(--ink-2)', fontSize: 15, lineHeight: 1.7, margin: '0 0 14px' }}>{p}</p>
+            ))}
+            <h2 className="m-display" style={{ fontSize: 20, margin: '28px 0 10px' }}>Sıkça sorulanlar</h2>
+            {rehber.sss.map(q => (
+              <details key={q.soru} style={{ borderBottom: '1px solid var(--line-soft)', padding: '12px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>{q.soru}</summary>
+                <p style={{ color: 'var(--ink-2)', fontSize: 14.5, lineHeight: 1.65, margin: '8px 0 0' }}>{q.cevap}</p>
+              </details>
+            ))}
+          </section>
+        )}
+
         {/* CTA */}
         <div style={{ marginTop: 32, padding: '24px', background: 'var(--bg-2)', borderRadius: 'var(--radius)', border: '1px solid var(--line-soft)', textAlign: 'center' }}>
           <h2 className="m-display" style={{ fontSize: 18, margin: '0 0 8px' }}>
             Satmak istediğin {category.name} var mı?
           </h2>
           <p style={{ color: 'var(--ink-3)', fontSize: 14, margin: '0 0 16px' }}>
-            Motorya'da ilanını ücretsiz ver, binlerce motosiklet sevdalısına ulaş.
+            Motorya'da ilanını ücretsiz ver, motosiklet ekipmanı arayan alıcılara ulaş.
           </p>
           <Link href="/ilan-ver" className="m-btn m-btn-primary" style={{ display: 'inline-flex', textDecoration: 'none' }}>
             Ücretsiz İlan Ver
