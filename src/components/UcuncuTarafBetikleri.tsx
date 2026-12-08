@@ -131,7 +131,16 @@ export default function UcuncuTarafBetikleri() {
       el.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
       document.head.appendChild(el);
       window.dataLayer = window.dataLayer || [];
-      function gtag(...a: unknown[]) { window.dataLayer.push(a); }
+      // gtag.js kuyruktaki yalnizca `arguments` nesnelerini komut sayar;
+      // dizi (`...a`) itilirse sessizce yok sayilir. 24 Eki - 8 Ara 2026
+      // arasi `config` bu yuzden hic islenmedi ve GA'ya tek sayfa
+      // goruntuleme gitmedi. Kok layout'taki onay betigi global
+      // `gtag`'i zaten tanimliyor; o yoksa ayni bicimde kur.
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      if (typeof w.gtag !== 'function') {
+        w.gtag = function () { window.dataLayer.push(arguments); };
+      }
+      const gtag = w.gtag!;
       gtag('js', new Date());
       gtag('config', GA_ID);
     };
