@@ -1,14 +1,12 @@
 /**
- * Ana kategori sayfalarının altındaki rehber metni ve SSS.
+ * Kategori sayfaları için ikinci el ekipman rehberleri ve SSS.
  *
- * Kategori sayfalarında ~300 kelime vardı, çoğu ilan kartı ve menü metni;
- * Google sayfayı ince bulup 2. sayfada (ortalama konum ~12) tutuyordu.
- * Metin alıcının gerçekten sorduğu şeyleri cevaplıyor ve SSS, FAQPage
- * yapılandırılmış verisi olarak da basılıyor.
+ * Her kategoride alıcıya yönelik üç, satıcıya yönelik bir paragraf
+ * ve fiyat değerlendirmesini de içeren dört SSS bulunur.
  *
- * Kural: rakam ve iddia yalnızca genel kabul görmüş bilgiler (ECE 22.06,
- * EN 17092, EN 13634, EN 13594). "Binlerce ilan" gibi envantere bağlı
- * iddia yazma; envanter küçük ve metin statik.
+ * Sertifikalar ürünün mevcut kondisyonunu kanıtlamaz.
+ * Sayısal pazarlama iddiaları ve platform adına güvence vaatleri kullanılmaz.
+ * Beden, bakım ve parça uyumunda ilgili modelin üretici talimatları esas alınır.
  */
 export interface KategoriIcerik {
   baslik: string;
@@ -20,68 +18,175 @@ export const KATEGORI_ICERIK: Record<string, KategoriIcerik> = {
   kask: {
     baslik: 'İkinci el kask alırken nelere dikkat etmeli?',
     paragraflar: [
-      'Kask, ikinci el alınırken en çok dikkat isteyen ekipmandır; çünkü koruma gücü dışarıdan görünmez. Kabuğun içindeki EPS köpük, tek bir sert darbede ezilip görevini yapar ve dışarıdan bakınca sağlam görünen bir kask artık koruma sağlamayabilir. Bu yüzden satıcıya kaskın düşüp düşmediğini, kaza geçirip geçirmediğini açıkça sor.',
-      'Etiketteki homologasyona bak: Türkiye ve Avrupa’da geçerli güncel standart ECE 22.06’dır, bir önceki ECE 22.05 de hâlâ yaygındır. Üretim tarihini çenelik kayışının altındaki ya da iç astar altındaki etiketten kontrol et; üreticilerin çoğu kaskı 5–7 yıl içinde yenilemeyi önerir.',
-      'Beden en önemli konudur. Kask yeni taktığında yanaklarını hafifçe sıkmalı, başını sağa sola çevirdiğinde kask başınla birlikte dönmelidir. Mümkünse satıcıyla buluşup denemeden alma. İç astarın çıkarılıp yıkanabilir olması ve vizörün çiziksiz olması da fiyatı doğrudan etkiler.',
+      'İkinci el kaskta dış görünüş, koruyucu iç yapının durumunu tek başına göstermez. Darbe emici yapı zarar görmüş olsa bile dış kabukta belirgin iz bulunmayabilir. Satıcıya kaza, darbe, kullanım ve saklama geçmişini açıkça sor.',
+
+      'Marka, tam model adı, beden ve homologasyon etiketini kontrol et. Üretim ve satın alma bilgilerini öğren; değiştirme zamanı için ilgili modelin üretici talimatlarını esas al. Garanti süresiyle kullanım ömrünü birbirine karıştırma.',
+
+      'Beden kadar baş şekline uyum da önemlidir; markanın ilgili modele ait beden tablosuyla başlayıp mümkünse kaskı dene. Kayış, kilit, vizör ve iç astarın durumunu incele. Darbe geçmişi belirsiz veya koruyucu yapısı şüpheli bir kaskı almaktan kaçın.',
+
+      'Kaskını ilana koyarken dış kabuğu farklı açılardan, homologasyon etiketini, iç astarı, kayışı ve kilidi fotoğrafla. Model, beden, kullanım geçmişi, bilinen darbeler ve dahil olan aksesuarları açıkça belirt. Ayrıntılı bilgiler alıcının güvenini artırır ve satış sürecini kolaylaştırır.',
     ],
     sss: [
-      { soru: 'İkinci el kask almak güvenli mi?', cevap: 'Kaza geçirmemiş, düşmemiş, homologasyonlu ve üretim tarihi makul bir kask güvenle kullanılabilir. Darbe geçmişini bilmediğin kaskları almaman önerilir.' },
-      { soru: 'Kaskın ömrü kaç yıldır?', cevap: 'Üreticilerin çoğu, kullanım yoğunluğuna bağlı olarak üretimden itibaren 5–7 yıl içinde kaskın değiştirilmesini önerir. Tarih, kaskın içindeki etikette yazar.' },
-      { soru: 'ECE 22.05 ile ECE 22.06 arasındaki fark nedir?', cevap: 'ECE 22.06 daha yeni standarttır; farklı hızlarda ve noktalarda darbe testi ile dönme (rotasyonel) darbe testleri ekler. 22.05 kasklar hâlâ kullanılabilir, ancak yeni üretimler 22.06 ile gelir.' },
-      { soru: 'Kask bedenimi nasıl bilirim?', cevap: 'Kaşlarının hemen üstünden başının çevresini mezura ile ölç; çıkan santim değeri markanın beden tablosuna göre bedene karşılık gelir. Markalar arasında kalıp farkı olduğu için denemek her zaman en doğrusudur.' },
+      {
+        soru: 'İkinci el kaskın güvenli olduğu fotoğraftan anlaşılır mı?',
+        cevap:
+          'Fotoğraflar görünür aşınmayı ve eksik parçaları gösterebilir; iç yapının sağlamlığını kesin olarak doğrulamaz. Geçmişi doğrulanamayan kaskı almaktan kaçın. Satıcıdan mevcut belgeleri ve ayrıntılı fotoğrafları iste, mümkünse yüz yüze incele; bu incelemenin iç hasarı tespit etmede sınırlı olduğunu aklında tut.',
+      },
+      {
+        soru: 'Satıcıdan hangi bilgileri istemeliyim?',
+        cevap:
+          'Tam model adını, bedeni, üretim ve satın alma bilgilerini, kullanım ve saklama koşullarını sor. Kaza, düşme, darbe veya parça değişimi yaşanıp yaşanmadığını öğren. Homologasyon etiketi, kayış, kilit, iç astar ve vizörün ayrıntılı fotoğraflarını iste.',
+      },
+      {
+        soru: 'İkinci el kaskta beden nasıl seçilir?',
+        cevap:
+          'Baş çevreni üreticinin tarif ettiği şekilde ölç ve ilgili modelin beden tablosunu kullan. Aynı beden farklı modellerde farklı oturabilir; kullanılmış iç pedlerde gevşeme olabilir. Mümkünse deneme yaparak kaskın oturuşunu ve kayış ayarını üreticinin talimatlarına göre kontrol et.',
+      },
+      {
+        soru: 'İkinci el kask fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kullanım geçmişi, kondisyon, homologasyon bilgisi ve dahil olan vizör veya aksesuarlar fiyat değerlendirmesinde etkilidir. Beden ve sezonluk talep de benzer ilanların fiyatlarını etkileyebilir. Karşılaştırmayı benzer özellikteki ürünlerle yap; uygun fiyatı, belirsiz darbe geçmişini göz ardı etmek için gerekçe sayma.',
+      },
     ],
   },
+
   mont: {
     baslik: 'İkinci el motosiklet montu seçme rehberi',
     paragraflar: [
-      'Motosiklet montu, sıradan bir ceketten farklı olarak sürtünmeye dayanıklı dış kumaş ve omuz, dirsek, sırt gibi noktalarda koruyucu (protektör) taşır. İkinci el bakarken önce montun hangi mevsime göre tasarlandığını belirle: yazlık (file/mesh), üç mevsim ve kışlık (su geçirmez membranlı) montlar farklı ihtiyaçlara hitap eder.',
-      'Etikette EN 17092 sınıfına bak (AAA, AA, A gibi); bu, montun bütün olarak koruma seviyesini gösterir. Koruyucular için EN 1621 etiketi aranır; Level 2 koruyucular Level 1’e göre daha fazla darbe emer. Sırt koruyucusu çoğu montta ayrı satılır, ilanda var olup olmadığını sor.',
-      'Kontrol edilecekler: fermuarların sorunsuz çalışması, dikiş ve kumaşta sürtünme izi olup olmadığı, su geçirmez montlarda iç membranın sağlamlığı. Beden seçerken sürüş pozisyonunda kolların kısa kalmamasına ve koruyucuların dirsek ile omuzun tam üstüne oturmasına dikkat et.',
+      'Motosiklet montunu sürüş koşullarına göre karşılaştır; havalandırma, ısı yalıtımı ve yağmur koruması farklı ihtiyaçlara karşılık gelir. File yapı hava akışını, termal astar ise serin havalarda konforu destekleyebilir. Su geçirmezlik özelliğini sıcak tutma özelliğinden ayrı değerlendir.',
+
+      'Tam model bilgisiyle birlikte koruyucu giysi etiketini ve varsa koruma sınıfını kontrol et. Sertifika, kullanılmış montun bugünkü kondisyonunu tek başına doğrulamaz. Omuz, dirsek ve sırt koruyucularından hangilerinin ürünle birlikte verildiğini öğren.',
+
+      'Omuz, dirsek ve sırt bölgelerindeki sürtünme izlerini; dikişleri, fermuarları ve astar bağlantılarını incele. Onarım veya parça değişimi olup olmadığını sor. Mümkünse sürüş pozisyonunda deneyerek hareket rahatlığını ve koruyucuların konumunu kontrol et.',
+
+      'Montunu ilan ederken ön ve arka görünümü, beden etiketini, koruyucuları ve varsa kusurları fotoğrafla. Hangi koruyucuların, termal astarın ve yağmur katmanının dahil olduğunu açıkça yaz. Eksiksiz bir açıklama alıcının güvenini artırır ve ürünü değerlendirmesini kolaylaştırır.',
     ],
     sss: [
-      { soru: 'Yazlık mı, üç mevsim mi, kışlık mont mu almalıyım?', cevap: 'Türkiye’nin çoğu bölgesinde çıkarılabilir iç astarlı üç mevsim mont en esnek seçenektir. Sıcak bölgelerde yaz için ayrıca file mont, kışın da sürüyorsan membranlı kışlık mont önerilir.' },
-      { soru: 'Mont koruyucuları ikinci elde değiştirilebilir mi?', cevap: 'Evet. Çoğu montta koruyucular cepler içindedir ve aynı markanın ya da uyumlu ölçüdeki Level 2 koruyucularla değiştirilebilir.' },
-      { soru: 'EN 17092 AA ve A sınıfı ne demek?', cevap: 'EN 17092 motosiklet giysilerinin koruma seviyesini gösterir. AAA en yüksek, AA orta, A daha temel korumadır. Şehir içi kullanım için AA iyi bir dengedir.' },
-      { soru: 'Deri mont mu tekstil mont mu?', cevap: 'Deri sürtünmeye daha dayanıklıdır ve pistte tercih edilir. Tekstil montlar havalandırma, su geçirmezlik ve dört mevsim kullanım açısından daha pratiktir.' },
+      {
+        soru: 'İkinci el mont için hangi fotoğrafları istemeliyim?',
+        cevap:
+          'Ön ve arka görünümün yanında beden ve model etiketi, koruyucular, fermuarlar ve çıkarılabilir astarların fotoğraflarını iste. Sürtünme, sökük veya onarım varsa ilgili bölgeyi yakın çekimde gör. Fotoğraflarda yer almayan kusurları satıcıya ayrıca sor.',
+      },
+      {
+        soru: 'Koruyucular ve iç astarlar fiyata dahil mi?',
+        cevap:
+          'İçerik ilana göre değişir; koruyucu cebi bulunması, koruyucunun dahil olduğunu göstermez. Omuz, dirsek ve sırt koruyucularını ayrı ayrı sor. Termal astar ve varsa çıkarılabilir yağmur katmanının da ürünle birlikte verilip verilmediğini netleştir.',
+      },
+      {
+        soru: 'Mont koruyucularını değiştirebilir miyim?',
+        cevap:
+          'Çıkarılabilir koruyuculu modellerde değişim mümkün olabilir. Yeni parçanın ölçüsünü, şeklini, koruma bölgesini ve montun cebiyle uyumunu kontrol et. Seçimi üreticinin ilgili model için belirttiği uyumlu parçalar üzerinden yap.',
+      },
+      {
+        soru: 'İkinci el motosiklet montu fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, koruma sınıfı, malzeme yapısı ve dahil olan koruyucular fiyatı etkiler. Termal astar, yağmur katmanı, beden ve mevsime uygunluk da karşılaştırmada önemlidir. Benzer ilanları incelerken eksik parçaları ve onarım geçmişini birlikte değerlendir.',
+      },
     ],
   },
+
   eldiven: {
-    baslik: 'İkinci el motosiklet eldiveni alırken',
+    baslik: 'İkinci el motosiklet eldiveni alırken nelere bakmalı?',
     paragraflar: [
-      'Bir düşüşte ellerin ilk refleksle yere uzanır; bu yüzden eldiven kısa sürüşlerde bile vazgeçilmezdir. Yazlık eldivenler havalandırmayı, kışlık eldivenler ısı yalıtımını ve su geçirmezliği öne çıkarır. Üç mevsim eldivenler ikisinin arasında yer alır.',
-      'Koruma için avuç içi ve parmak eklemlerine bak. Avuç içinde ek deri ya da kaydırıcı (slider), eklemlerde sert koruyucu olan eldivenler daha güvenlidir. Etiketteki EN 13594 standardı eldivenin motosiklet için test edildiğini gösterir.',
-      'İkinci el eldivende dikişlerin, özellikle parmak aralarının sağlam olduğuna, cırt bantların iyi tuttuğuna ve avuç içinde aşınma ya da delik olmadığına dikkat et. Eldiven parmak uçlarında boşluk bırakmamalı ama gidonu tutarken de sıkmamalıdır.',
+      'Motosiklet eldiveninde hava koşullarına uygunluk kadar kumandaları rahat kullanabilmen de önemlidir. Havalandırma, ısı yalıtımı ve su geçirmezlik özelliklerini ayrı ayrı değerlendir. Kullanım koşullarına uygun modeli seçerken üreticinin ürün açıklamasına bak.',
+
+      'Koruyucu eldiven etiketini, belirtilen performans seviyesini ve model bilgilerini kontrol et. Sert bir eklem parçası veya avuç içi kaydırıcısı bulunması, koruma performansını tek başına göstermez. Koruyucu parçaların, dikişlerin ve bilek sabitlemesinin mevcut durumunu incele.',
+
+      'Avuç içi, parmak uçları ve parmak aralarında aşınma olup olmadığına bak. Cırt bantların tutuşunu, astarın durumunu ve varsa onarımları sor. Mümkünse gidon tutuşuna benzer bir pozisyonda deneyerek baskı yapan veya fazla bol kalan bölgeleri kontrol et.',
+
+      'Eldivenini ilana koyarken avuç içlerini, üst yüzleri, parmak uçlarını ve bilek kapamalarını görünür şekilde fotoğrafla. Beden, model, astar durumu, bakım geçmişi ve aşınmaları açıklamaya ekle. Bu ayrıntılar alıcının güvenini artırır ve gereksiz soru trafiğini azaltarak satışı kolaylaştırır.',
     ],
     sss: [
-      { soru: 'Yazlık eldiven kışın kullanılır mı?', cevap: 'Soğukta parmaklar hızla uyuşur ve fren/debriyaj tepkisi yavaşlar. 10°C’nin altında kışlık ya da en azından üç mevsim eldiven önerilir.' },
-      { soru: 'Eldiven bedeni nasıl seçilir?', cevap: 'Elinin en geniş yerinden (başparmak hariç avuç çevresi) ölç ve markanın tablosuna bak. Deri eldivenler kullandıkça bir miktar genişler.' },
-      { soru: 'Dokunmatik ekran uyumlu eldiven gerekir mi?', cevap: 'Navigasyon için telefon kullanıyorsan işaret parmağı ve başparmağı dokunmatik uyumlu eldiven pratiklik sağlar.' },
+      {
+        soru: 'İkinci el eldivende hangi fotoğrafları istemeliyim?',
+        cevap:
+          'Avuç içlerini, üst yüzleri, parmak uçlarını, dikişleri ve bilek kapamalarını gösteren fotoğraflar iste. Beden ve ürün etiketini de kontrol et. Yalnızca üstten çekilmiş bir fotoğraf, avuç içinin ve astarın durumunu göstermez.',
+      },
+      {
+        soru: 'Yazlık eldiven soğuk havada yeterli olur mu?',
+        cevap:
+          'Yeterlilik; rüzgâr, yağış, sürüş süresi ve kişisel hassasiyete göre değişir. Havalandırmalı bir model soğuk havada ihtiyacın olan yalıtımı sağlayamayabilir. Elini sıcak tutarken kumandaları rahat kullanmana da izin veren bir model seç.',
+      },
+      {
+        soru: 'Eldiven bedenimi nasıl seçmeliyim?',
+        cevap:
+          'Elini üreticinin tarif ettiği şekilde ölç ve ilgili modelin beden tablosunu kullan. Parmaklarını bükerek uçlarda, dikişlerde ve avuç içinde baskı oluşup oluşmadığını kontrol et. Sıkı bir eldivenin kullanım sırasında mutlaka uygun hâle geleceğini varsayma.',
+      },
+      {
+        soru: 'İkinci el motosiklet eldiveni fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, belirtilen koruma seviyesi, malzeme ve mevsim özellikleri fiyatı etkiler. Beden, astarın durumu ve ürünle birlikte verilen aksesuarlar da değerlendirmeye katılır. Benzer ilanları karşılaştırırken özellikle avuç içi aşınmasını, dikişleri ve bilek kapamalarını dikkate al.',
+      },
     ],
   },
+
   pantolon: {
-    baslik: 'Motosiklet pantolonu: kot, tekstil ya da deri?',
+    baslik: 'İkinci el motosiklet pantolonu seçme rehberi',
     paragraflar: [
-      'Motosiklet pantolonu, düşüşte kalça ve dizleri koruyan, sürtünmeye dayanıklı kumaştan yapılmış pantolondur. Kevlar ya da aramid takviyeli motosiklet kotları günlük görünümü korur; tekstil pantolonlar su geçirmezlik ve havalandırma sunar; deri pantolonlar en yüksek sürtünme direncini verir.',
-      'Diz ve kalça koruyucularının varlığını kontrol et; çoğu pantolonda koruyucu cebi bulunur ama koruyucu ayrı satılabilir. Etikette EN 17092 sınıfına bak. Montla birleştirmek istiyorsan bel fermuarının montunla uyumlu olup olmadığını sor.',
-      'İkinci elde kumaşta, özellikle diz ve kalçada sürtünme izi olup olmadığına, dikişlerin ve fermuarların sağlamlığına dikkat et. Sürüş pozisyonunda paçaların yukarı kaçmaması ve diz koruyucunun dizin tam üstünde kalması gerekir.',
+      'Motosiklet pantolonları kot görünümlü, tekstil veya deri olabilir. Görünüm ya da malzeme adı, koruma performansını tek başına açıklamaz. Tam model, koruyucu giysi etiketi, koruma sınıfı ve mevcut kondisyon üzerinden karşılaştırma yap.',
+
+      'Diz ve kalça koruyucularının dahil olup olmadığını sor; koruyucu ceplerini ve ayar noktalarını incele. Çıkarılabilir astarların durumunu ve eksik parçaları öğren. Montla bağlantı kuracaksan bel fermuarının tipini, uzunluğunu ve model uyumluluğunu kontrol et.',
+
+      'Diz, kalça ve oturma bölgelerindeki aşınmayı; ağ ve yan dikişleri; fermuarları incele. Paça kısaltma veya başka bir tadilat yapılıp yapılmadığını sor. Sürüş pozisyonunda diz koruyucularının konumunu ve paçaların botla birlikte nasıl durduğunu kontrol et.',
+
+      'Pantolonunu ilan ederken ön ve arka görünümü, beden etiketini, diz ve kalça bölgelerini ve varsa onarımları fotoğrafla. Bel ve iç bacak ölçülerini nasıl aldığını, dahil olan koruyucuları ve yapılan tadilatları belirt. Açık bilgiler alıcının güvenini artırır ve bedenle ilgili belirsizlikleri azaltır.',
     ],
     sss: [
-      { soru: 'Motosiklet kotu normal kottan farklı mı?', cevap: 'Evet. Motosiklet kotları aramid ya da yüksek dayanımlı lif takviyesi ve diz/kalça koruyucu cepleri içerir; normal kot sürtünmede saniyeler içinde yırtılır.' },
-      { soru: 'Pantolonda koruyucu şart mı?', cevap: 'Diz koruyucusu en önemlisidir; düşüşlerde diz sık darbe alır. Kalça koruyucusu da önerilir.' },
-      { soru: 'Mont ve pantolon aynı marka mı olmalı?', cevap: 'Şart değil, ama bel fermuarıyla birleşen takımlar düşüşte montun yukarı sıyrılmasını önler. Aynı markada bu uyum garantidir.' },
+      {
+        soru: 'Motosiklet kotu ile günlük kot aynı mı?',
+        cevap:
+          'Motosiklet için tasarlanan kot görünümlü ürünlerde özel kumaş yapıları, takviyeler ve koruyucular bulunabilir. Ancak kot görünümü veya belirli bir lifin kullanılması, koruma performansını tek başına göstermez. İlgili modelin koruyucu giysi etiketini ve donanımını kontrol et.',
+      },
+      {
+        soru: 'Mont ve pantolonun bağlantı fermuarı nasıl kontrol edilir?',
+        cevap:
+          'Fermuar tipi, uzunluğu ve bağlantı düzeninin eşleşmesi gerekir. Aynı markanın farklı modellerinde farklı bağlantılar bulunabilir. Üreticinin uyumluluk bilgisini kontrol et ve mümkünse parçaları birlikte dene.',
+      },
+      {
+        soru: 'İkinci el pantolonda hangi ölçüleri sormalıyım?',
+        cevap:
+          'Etiketteki bedenin yanında bel, iç bacak ve gerekiyorsa paça ölçüsünü iste. Ölçümlerin nasıl alındığını ve üründe tadilat yapılıp yapılmadığını netleştir. Mümkünse sürüş pozisyonunda deneyerek koruyucuların konumunu kontrol et.',
+      },
+      {
+        soru: 'İkinci el motosiklet pantolonu fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, koruma sınıfı, malzeme ve dahil olan diz veya kalça koruyucuları fiyat değerlendirmesinde etkilidir. Beden, sezonluk kullanım özellikleri ve çıkarılabilir astarlar da karşılaştırmaya dahil edilir. Tadilat, onarım ve eksik parçaları benzer ilanlarla birlikte değerlendir.',
+      },
     ],
   },
+
   'bot-cizme': {
     baslik: 'İkinci el motosiklet botu ve çizmesi seçerken',
     paragraflar: [
-      'Motosiklet botları ayak bileğini burkulmaya, ayağı ezilmeye ve sürtünmeye karşı korur. Şehir içi kullanım için bilek boyu kısa botlar pratiktir; touring ve uzun yol için su geçirmez, yarım ya da tam boy botlar; pist için sert koruyuculu yarış çizmeleri tercih edilir.',
-      'Etikette EN 13634 standardına bak; bu, botun motosiklet için darbe, kesilme ve sürtünme testlerinden geçtiğini gösterir. Ayak bileğinde iki yanda sert koruyucu, burun ve topukta takviye ve vites pedalı bölgesinde koruma pedi olup olmadığını kontrol et.',
-      'İkinci el botta tabanın aşınma durumu, su geçirmez modellerde iç membranın sağlamlığı ve fermuar/toka sistemlerinin çalışması önemlidir. Bot yeni taktığında topuk kalkmamalı, parmaklar ucu zorlamamalıdır.',
+      'Motosiklet botunu veya çizmesini sürüş türüne, hava koşullarına ve ayağına uyumuna göre değerlendir. Şehir, touring, yarış ve arazi modellerinin tasarımları farklı ihtiyaçlara yönelik olabilir. Modelin kullanım amacını, hareket rahatlığını ve koruyucu özelliklerini birlikte incele.',
+
+      'Koruyucu ayakkabı etiketindeki performans seviyelerini ve varsa ek koruma işaretlerini kontrol et. Sertifika, ikinci el ürünün bugünkü kondisyonunu tek başına doğrulamaz. Bilek ve kaval kemiği koruması ile suya dayanım gibi özellikleri ilgili modelin açıklamasından ayrıca öğren.',
+
+      'Taban aşınmasını, tabanın gövdeden ayrılmasını, dikişleri ve kapama mekanizmalarını incele. İç astar, topuk ve koruyucu parçaların durumunu sor. Kullanacağın çorapla deneyerek parmak baskısını, topuk hareketini ve kumandalara uygunluğu kontrol et.',
+
+      'Botunu veya çizmeni ilana koyarken tabanı, iç ve dış yan yüzleri, burun ve topuk bölgelerini fotoğrafla. Numara, model, astar durumu, toka veya fermuar kusurları ve yapılan onarımları açıkça belirt. Ayrıntılı fotoğraflar ve dürüst açıklamalar alıcının güvenini artırıp satışı kolaylaştırır.',
     ],
     sss: [
-      { soru: 'Normal bot motosiklette kullanılır mı?', cevap: 'Kullanılabilir ama motosiklet botlarındaki bilek koruması, burun takviyesi ve vites pedi normal botlarda yoktur; düşüşte bilek burkulması riski artar.' },
-      { soru: 'Gore-Tex bot gerekli mi?', cevap: 'Yağmurlu havada ya da kışın sürüyorsan Gore-Tex gibi nefes alan su geçirmez membranlı botlar ayağı kuru tutar. Sadece yaz şehir içi için şart değildir.' },
-      { soru: 'Bot bedeni günlük ayakkabı bedeniyle aynı mı?', cevap: 'Genelde aynıdır, ancak kalın çorapla giyeceksen ve markanın kalıbı darsa yarım beden büyük alınabilir. Denemek en doğrusudur.' },
+      {
+        soru: 'İkinci el su geçirmez botun durumunu nasıl değerlendirebilirim?',
+        cevap:
+          'Önce ilgili modelin su geçirmezlik özelliğini kontrol et. Satıcıya su alma, astar yırtılması, onarım ve bakım geçmişini sor. Membran etiketi veya fotoğraflar, kullanılmış botun hâlâ su geçirmediğini kesin olarak doğrulamaz.',
+      },
+      {
+        soru: 'Motosiklet botunda günlük ayakkabı numaramı mı seçmeliyim?',
+        cevap:
+          'İlgili modelin beden tablosunu kullan; günlük ayakkabı numaranı otomatik olarak esas alma. Mümkünse sürüşte kullanacağın çorapla dene. Parmaklarda baskı, belirgin topuk kayması ve hareketi zorlaştıran noktalar olup olmadığını kontrol et.',
+      },
+      {
+        soru: 'Tabanı veya tokası değişmiş bir botta nelere bakmalıyım?',
+        cevap:
+          'Hangi işlemin yapıldığını, kullanılan parçaları ve onarımın üretici talimatlarına uygunluğunu öğren. Onarılan bölgenin fotoğraflarını ve varsa servis belgesini iste. Taban bağlantısını, kapamaların çalışmasını ve koruyucu yapının durumunu birlikte değerlendir.',
+      },
+      {
+        soru: 'İkinci el motosiklet botu ve çizmesi fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, belirtilen koruma seviyeleri, kullanım türü ve dahil olan yedek parçalar fiyatı etkiler. Numara, mevsime uygunluk, astar ve taban durumu da değerlendirmede önemlidir. Benzer ilanları karşılaştırırken onarımları, aşınmayı ve eksik parçaları dikkate al.',
+      },
     ],
   },
 };
