@@ -189,4 +189,214 @@ export const KATEGORI_ICERIK: Record<string, KategoriIcerik> = {
       },
     ],
   },
+
+  koruma: {
+    baslik: 'İkinci el motosiklet koruma ekipmanı seçerken nelere bakmalı?',
+    paragraflar: [
+      'Sırt, göğüs, diz ve dirsek koruyucularında model bilgisini, koruyucu etiketi ve belirtilen standardı kontrol et. Etiket, kullanılmış ürünün bugünkü kondisyonunu kanıtlamaz. Satıcıya darbe, çatlama, şekil bozulması ve onarım geçmişini sor.',
+
+      'Koruyucunun bedenini, ölçülerini ve kullanacağın giysiyle uyumunu öğren. Cep içine yerleşen modellerde cep şekli ve sabitleme düzenini, bağımsız modellerde kayışları ve bağlantıları incele. Boyun koruyucularında kask ve giysiyle birlikte kullanım için üreticinin uyum talimatlarını kontrol et.',
+
+      'Airbag yelekte tetikleme sisteminin türünü, daha önce açılıp açılmadığını ve kartuşun durumunu sor. Varsa servis kayıtlarını, elektronik sistemin çalışma durumunu ve kullanıcı hesabı ya da abonelik gereksinimlerini öğren. Yeniden kullanıma hazırlama, kartuş değişimi ve bakım için ilgili modelin üretici servis talimatlarını esas al.',
+
+      'Koruma ekipmanını ilan ederken etiketi, iç ve dış yüzeyleri, sabitleme parçalarını ve varsa hasarları fotoğrafla. Beden, uyumlu giysi bilgisi, dahil olan parçalar ve airbag modellerinde tetiklenme ile servis geçmişini açıkça yaz. Bu bilgiler alıcının güvenini artırır ve ürünü değerlendirmesini kolaylaştırır.',
+    ],
+    sss: [
+      {
+        soru: 'Koruyucunun giysimle uyumunu nasıl kontrol ederim?',
+        cevap:
+          'Koruyucunun modelini, ölçülerini ve hangi bölge için tasarlandığını öğren. Giysinin koruyucu cebi veya sabitleme sistemiyle eşleşmesini üreticinin uyum bilgileri üzerinden kontrol et. Mümkünse giysiyle birlikte deneyerek sürüş pozisyonunda yerinde kalıp kalmadığına bak.',
+      },
+      {
+        soru: 'İkinci el airbag yelekte satıcıya ne sormalıyım?',
+        cevap:
+          'Tetikleme sistemini, açılma geçmişini, kartuşun durumunu ve yapılan servis işlemlerini sor. Elektronik modellerde şarj, hata göstergeleri, hesap devri ve varsa abonelik koşullarını öğren. Kullanıma hazırlama işlemleri için üreticinin ilgili modele ait servis talimatlarını takip et.',
+      },
+      {
+        soru: 'Koruyucunun mevcut durumunu nasıl değerlendirebilirim?',
+        cevap:
+          'Çatlak, yırtık, kalıcı şekil değişikliği ve gevşemiş bağlantı olup olmadığını incele. Satıcıdan darbe geçmişini ve şüpheli bölgelerin yakın çekimlerini iste. Fotoğraflar görünmeyen hasarı kesin olarak dışlamaz; şüphe varsa üreticinin kontrol veya değiştirme yönlendirmesine başvur.',
+      },
+      {
+        soru: 'İkinci el koruma ekipmanı fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, belirtilen koruma sınıfı, beden ve dahil olan bağlantı parçaları fiyatı etkiler. Airbag yeleklerde kartuş, elektronik bileşenler ve belgelenmiş servis durumu da değerlendirmeye katılır. Benzer ürünleri karşılaştırırken eksik parçaları ve kullanım öncesinde gereken işlemleri dikkate al.',
+      },
+    ],
+  },
+
+  canta: {
+    baslik: 'İkinci el motosiklet çantası alırken nelere dikkat etmeli?',
+    paragraflar: [
+      'Tank, yan, arka ve sele çantalarında motosikletinin modeliyle bağlantı sisteminin uyumunu kontrol et. Taşıyıcı, montaj tablası, adaptör ve kayışların hangilerinin dahil olduğunu sor. Sırt çantasında ise bedenine oturuşu, kayış ayarlarını ve sürüş giysinle kullanım rahatlığını değerlendir.',
+
+      'Fermuarları, kilitleri, menteşeleri, dikişleri ve bağlantı noktalarını incele. Sert çantalarda çatlak ve şekil değişikliğini, yumuşak çantalarda aşınma ve kayış yıpranmasını kontrol et. Anahtarların, tokaların ve sökülebilir parçaların eksiksiz olup olmadığını öğren.',
+
+      'Su geçirmezlik iddiasını ilgili modelin üretici açıklamasıyla karşılaştır ve satıcıya su alma geçmişini sor. Conta, iç kaplama ve varsa yağmurluğun durumunu incele; fotoğraflar mevcut su sızdırmazlığını kesin olarak doğrulamaz. Montaj ve yükleme için üreticinin taşıma, sabitleme ve çevredeki parçalarla açıklık talimatlarını takip et.',
+
+      'Çantanı ilan ederken içini, dışını, tabanını ve bağlantı noktalarını fotoğrafla. Model, ölçüler, kullanıldığı motosiklet, montaj sistemi ve dahil olan adaptör, anahtar veya yağmurluğu açıkça belirt. Eksik parçaları ve su alma geçmişini paylaşmak alıcının güvenini artırır ve satışı kolaylaştırır.',
+    ],
+    sss: [
+      {
+        soru: 'Çantanın motosikletime uyduğunu nasıl kontrol ederim?',
+        cevap:
+          'Motosikletinin marka, model ve üretim yılı bilgilerini çantanın ve taşıyıcının uyum listesiyle karşılaştır. Montaj tablası, adaptör veya özel bağlantı parçası gerekip gerekmediğini öğren. Aynı tip çanta kullanan başka bir motosikletin fotoğrafı yerine ilgili bağlantı sisteminin bilgilerini esas al.',
+      },
+      {
+        soru: 'Montaj aparatları ve anahtarlar fiyata dahil mi?',
+        cevap:
+          'İlanın içeriğine göre değişir; satıcıdan dahil olan parçaları ayrı ayrı belirtmesini iste. Taşıyıcı, tabla, adaptör, kayış, bağlantı elemanları ve anahtarları kontrol et. Eksik parçaların temin edilebilirliğini satın almadan önce araştır.',
+      },
+      {
+        soru: 'İkinci el çantanın su geçirmezliği nasıl değerlendirilir?',
+        cevap:
+          'Modelin su geçirmezlik açıklamasını ve yağmurluk gerektirip gerektirmediğini kontrol et. Satıcıya yağmurda kullanım ve su alma deneyimini sor; conta, dikiş ve kaplamaların yakın çekimlerini iste. Deneme yapılacaksa ürüne zarar verebilecek yöntemlerden kaçınarak üreticinin talimatlarını esas al.',
+      },
+      {
+        soru: 'İkinci el motosiklet çantası fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, malzeme, çanta tipi ve bağlantı sistemi fiyatı etkiler. Dahil olan taşıyıcı, adaptör, anahtar, iç çanta ve yağmurluk gibi parçalar da önemlidir. Benzer ilanları karşılaştırırken motosikletine uyum için gereken ek parçaları dikkate al.',
+      },
+    ],
+  },
+
+  aksesuar: {
+    baslik: 'İkinci el motosiklet aksesuarı seçerken nelere bakmalı?',
+    paragraflar: [
+      'Telefon tutucu, koruma demiri, cam, el koruma ve diğer aksesuarlarda motosikletinin marka, model ve üretim yılıyla uyumu kontrol et. Ürün kodunu ve üreticinin uyumluluk açıklamasını iste. Montaj yerini, bağlantı biçimini ve diğer ekipmanlarla birlikte kullanım koşullarını değerlendir.',
+
+      'Braket, adaptör, vida, ara parça ve kabloların hangilerinin dahil olduğunu sor. Çatlak, eğilme, aşınma ve onarım izlerini incele; kilitlerde anahtarları ve mekanizmanın çalışmasını kontrol et. Örtü gibi ürünlerde ölçü, dikiş, iç yüzey ve sabitleme parçalarına bak.',
+
+      'İnterkom gibi elektronik aksesuarlarda açılma, şarj, mikrofon ve hoparlör işlevlerinin gösterilmesini iste. Kısa bir çalışma videosu, bataryanın uzun süreli performansını kesin olarak göstermez. Yazılım desteğini, telefon ve diğer cihazlarla eşleştirmeyi, şarj ekipmanını ve varsa hesap bağlantısının kaldırılma koşullarını öğren.',
+
+      'Aksesuarını ilan ederken ürün kodunu, bağlantı noktalarını, dahil olan montaj parçalarını ve kusurları fotoğrafla. Kullanıldığı motosikleti, uyum bilgisinin kaynağını ve elektronik ürünlerde denediğin işlevleri belirt. Açık bir parça listesi ve çalışma bilgisi alıcının güvenini artırıp karar vermesini kolaylaştırır.',
+    ],
+    sss: [
+      {
+        soru: 'Aksesuarın motosikletime uyumunu nasıl doğrularım?',
+        cevap:
+          'Ürün kodunu motosikletinin marka, model ve üretim yılı bilgileriyle birlikte üreticinin uyum listesinde kontrol et. Farklı donanım seçenekleri veya mevcut ek parçalar montajı etkileyebilir. Belirsizlik varsa üreticiden ya da montajı yapacak servisten bilgi al.',
+      },
+      {
+        soru: 'İkinci el interkomda hangi işlevleri kontrol etmeliyim?',
+        cevap:
+          'Açılma, şarj alma, tuşlar, mikrofon, hoparlör ve telefon eşleştirmesini kontrol et. Birlikte kullanacağın cihazlarla bağlantı seçeneklerini ve yazılım desteğini araştır. Satıcıya batarya deneyimini, dahil olan şarj ekipmanını ve kask montaj parçalarını sor.',
+      },
+      {
+        soru: 'Montaj parçaları eksik bir aksesuar alınır mı?',
+        cevap:
+          'Önce eksik parçaların modelini ve temin edilebilirliğini öğren. Üreticinin belirttiği bağlantı elemanlarını ve montaj yöntemini esas al. Uygunluğu belirsiz parçalarla montaj planlamak yerine gereken parçaları satın almadan önce netleştir.',
+      },
+      {
+        soru: 'İkinci el motosiklet aksesuarı fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, kondisyon, uyumluluk ve dahil olan montaj parçaları fiyat değerlendirmesinde etkilidir. Elektronik ürünlerde çalışma durumu, batarya kondisyonu, şarj ekipmanı ve yazılım desteği de önem taşır. Benzer ilanları eksik parça ve montaj ihtiyaçlarıyla birlikte karşılaştır.',
+      },
+    ],
+  },
+
+  'yedek-parca': {
+    baslik: 'İkinci el motosiklet yedek parçası alırken nelere dikkat etmeli?',
+    paragraflar: [
+      'Parça numarasını motosikletinin marka, model, üretim yılı ve ilgili donanım bilgileriyle karşılaştır. Satıcıdan parçanın orijinal mi muadil mi olduğunu ve hangi motosikletten söküldüğünü açıkça belirtmesini iste. Görsel benzerlik, uyumluluğu tek başına kanıtlamaz.',
+
+      'Egzoz, aydınlatma, ayna ve kaporta parçalarında bağlantıları, çatlakları, onarımları ve eksik bileşenleri incele. Egzozda homologasyon işaretlerini, mevcut belgeleri, yapılan değişiklikleri ve yasal uygunluğa ilişkin bilgileri satıcıya sor. Kullanım yerin ve motosikletin için ilgili mevzuatı ve üretici açıklamalarını kontrol et.',
+
+      'Fren parçaları ve zincir-dişli gibi aşınmaya duyarlı ürünlerde kullanım geçmişini ve üreticinin kontrol ölçütlerini öğren. Güvenlik açısından önemli parçaların değerlendirilmesi ve montajında üreticinin talimatlarını esas alarak yetkili servise danış. Parçanın yeniden kullanıma uygunluğu belirsizse satın alma kararını bu inceleme sonrasına bırak.',
+
+      'Parçanı ilan ederken ürün numarasını, bağlantı yüzeylerini, aşınan bölgeleri ve varsa onarımları fotoğrafla. Orijinal veya muadil bilgisini, söküldüğü modeli, sökülme nedenini ve dahil olan parçaları açıkça yaz. Ayrıntılı bilgiler alıcının güvenini artırır ve yanlış parça seçimi ihtimalini azaltır.',
+    ],
+    sss: [
+      {
+        soru: 'Parça numarası ve model uyumu nasıl kontrol edilir?',
+        cevap:
+          'Parça üzerindeki numarayı okunaklı fotoğraftan kontrol et ve ilgili üretici kataloğuyla karşılaştır. Motosikletin üretim yılı ve donanım seçeneğini de eşleştir. Numara değişikliği veya alternatif parça söz konusuysa üreticiden ya da yetkili servisten bilgi al.',
+      },
+      {
+        soru: 'İkinci el egzozda hangi belgeleri ve bilgileri istemeliyim?',
+        cevap:
+          'Tam model, ürün kodu ve homologasyon işaretlerinin fotoğraflarını iste. Susturucu bileşenlerinde değişiklik, eksik parça veya onarım olup olmadığını sor. Belgelerin motosikletinle ilişkisini ve kullanım koşullarını üretici açıklamaları ve ilgili mevzuat üzerinden kontrol et.',
+      },
+      {
+        soru: 'İkinci el fren parçalarında nasıl ilerlemeliyim?',
+        cevap:
+          'Parçanın geçmişini, aşınmasını ve varsa onarımını satıcıdan öğren. Uygunluk ve yeniden kullanım değerlendirmesi için üreticinin kontrol talimatlarını esas alan yetkili servise danış. Montaj öncesinde gereken kontrolleri ve değiştirilecek bağlantı veya sarf parçalarını netleştir.',
+      },
+      {
+        soru: 'İkinci el motosiklet yedek parçası fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka, parça numarası, orijinal veya muadil oluşu, kondisyon ve model uyumu fiyatı etkiler. Aşınma, onarım geçmişi ve dahil olan bağlantı parçaları da değerlendirmeye katılır. Benzer ilanları karşılaştırırken kontrol, eksik parça ve montaj ihtiyaçlarını dikkate al.',
+      },
+    ],
+  },
+
+  'surucu-aksesuarlari': {
+    baslik: 'İkinci el sürücü aksesuarı seçerken nelere dikkat etmeli?',
+    paragraflar: [
+      'Boyunluk, termal içlik, yağmurluk ve kask içi bonede beden, malzeme ve kullanım amacını birlikte değerlendir. Ürünün diğer sürüş giysilerinle nasıl kullanılacağını düşün. Isı yalıtımı, hava geçirgenliği ve yağmur koruması özelliklerini ilgili modelin açıklamasından kontrol et.',
+
+      'Satıcıya ürünün kullanılıp kullanılmadığını, nasıl temizlendiğini ve hangi koşullarda saklandığını sor. Temiz görünmesi, hijyen durumunu kesin olarak doğrulamaz. Ciltle temas eden ürünlerde kendi tercihlerini ve üreticinin temizlik talimatlarını esas al.',
+
+      'Dikiş, esneklik, fermuar ve kaplamalarda bozulma olup olmadığını incele. Kulak tıkacında ürünün yeniden kullanıma uygunluğunu, temizleme yöntemini ve kişiye özel olup olmadığını öğren. Kişisel kullanım ürünlerini ikinci el tercih etmek istemiyorsan kullanılmamış seçenekleri değerlendirebilirsin.',
+
+      'Sürücü aksesuarını ilan ederken beden ve bakım etiketini, kumaşı ve varsa kusurları fotoğrafla. Kullanım, yıkama, saklama ve ambalaj durumunu açıkça belirt. Bu açıklık farklı hijyen tercihlerine sahip alıcıların güvenle değerlendirme yapmasına yardımcı olur.',
+    ],
+    sss: [
+      {
+        soru: 'Kişisel kullanım ürünlerinde satıcıya ne sormalıyım?',
+        cevap:
+          'Ürünün kullanım ve temizlik geçmişini, saklama koşullarını ve mevcut kusurlarını sor. Malzeme ile bakım etiketinin fotoğrafını iste. Kendi hijyen tercihlerine uymayan bir ürünü seçmek zorunda değilsin.',
+      },
+      {
+        soru: 'Termal içlik ve yağmurlukta beden nasıl seçilir?',
+        cevap:
+          'İlgili modelin beden tablosuna bak ve ürünü hangi giysinin altında veya üstünde kullanacağını dikkate al. Satıcıdan ölçüleri ve ölçüm şeklini iste. Mümkünse hareket rahatlığını ve sürüş pozisyonundaki oturuşunu kontrol et.',
+      },
+      {
+        soru: 'İkinci el kulak tıkacında nelere dikkat etmeliyim?',
+        cevap:
+          'Üreticinin ürün için belirttiği kullanım ve temizlik koşullarını kontrol et. Kişiye özel kalıplanmış olup olmadığını, uçların değiştirilebilirliğini ve ambalaj durumunu öğren. Paylaşımlı kullanıma uygunluğu belirsiz ürünlerde kendi hijyen tercihini esas alarak karar ver.',
+      },
+      {
+        soru: 'İkinci el sürücü aksesuarı fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, malzeme, kondisyon, beden ve sezonluk kullanım özellikleri fiyatı etkiler. Kullanılmış veya kullanılmamış olması, ambalaj durumu ve dahil olan parçalar da önemlidir. Benzer ürünleri karşılaştırırken temizlik geçmişini ve kişisel kullanım tercihlerini dikkate al.',
+      },
+    ],
+  },
+
+  bakim: {
+    baslik: 'İkinci el motosiklet bakım ürünü alırken nelere dikkat etmeli?',
+    paragraflar: [
+      'Zincir yağı, temizlik spreyi ve vizör temizleyici gibi ürünlerde ambalajın açılıp açılmadığını ve varsa son kullanma bilgisini kontrol et. Açılma zamanı, saklama koşulları ve kalan miktar hakkında satıcıdan açıklama iste. Etiketi okunmayan veya içeriği belirsiz bir ürünü almaktan kaçın.',
+
+      'Kimyasal ürünün motosikletindeki yüzey, kaplama, zincir veya vizör malzemesiyle uyumunu üretici açıklamasından kontrol et. Uygulama, koruyucu önlem ve saklama için üreticinin kullanım talimatlarını izle. Aynı amaçla satılan ürünlerin farklı malzemeler için farklı kullanım koşulları olabileceğini dikkate al.',
+
+      'Şarj ve akü bakım cihazlarında akü tipiyle uyumu, çalışma modlarını, kabloları ve bağlantı uçlarını kontrol et. Kısa süre çalışması, cihazın tüm işlevlerinin ve bağlantılarının sağlıklı olduğunu tek başına göstermez. Sehpalarda model uyumunu, gerekli adaptörleri, kaynak noktalarını ve kaldırma yöntemini üreticinin talimatlarına göre değerlendir.',
+
+      'Bakım ürününü ilan ederken ambalajı, okunaklı etiketi ve varsa tarih bilgisini fotoğrafla; açılma ve saklama durumunu belirt. Cihaz ve sehpalarda model etiketini, bağlantıları, adaptörleri ve kusurları göster. Ayrıntılı açıklamalar alıcının güvenini artırır ve ihtiyacına uygun ürünü seçmesini kolaylaştırır.',
+    ],
+    sss: [
+      {
+        soru: 'Açılmış bakım ürününde hangi bilgileri istemeliyim?',
+        cevap:
+          'Açılma zamanı, saklama koşulları, kalan miktar ve varsa son kullanma bilgisini sor. Ambalajın sızdırıp sızdırmadığını ve ürünün kendi etiketli kabında olup olmadığını öğren. Kullanılabilirliği konusunda belirsizlik varsa üreticinin saklama ve kullanım talimatlarına başvur.',
+      },
+      {
+        soru: 'Şarj cihazının aküme uyumunu nasıl kontrol ederim?',
+        cevap:
+          'Akünün tipini ve teknik bilgilerini cihazın desteklediği özelliklerle karşılaştır. Gerekli çalışma modu, bağlantı uçları ve kabloları kontrol et. Satıcıdan çalışma durumunu göstermesini iste ve kullanım için ilgili cihazın üretici talimatlarını esas al.',
+      },
+      {
+        soru: 'İkinci el motosiklet sehpasında nelere bakmalıyım?',
+        cevap:
+          'Motosikletinle ve kaldırma noktalarıyla uyumunu, gerekli adaptörleri ve dahil olan parçaları öğren. Eğilme, çatlak, kaynak onarımı, tekerlek ve bağlantı sorunlarını incele. Kurulum ve kullanımda üreticinin kaldırma ve denge talimatlarını takip et.',
+      },
+      {
+        soru: 'İkinci el motosiklet bakım ürünü fiyatı neye göre belirlenir?',
+        cevap:
+          'Marka ve model, ürün türü, kondisyon ve dahil olan parçalar fiyatı etkiler. Kimyasal ürünlerde açılma durumu, kalan miktar, saklama geçmişi ve varsa son kullanma bilgisi önemlidir. Cihaz ve sehpalarda çalışma durumu, uyumluluk, kablo ve adaptörlerin eksiksizliğini benzer ilanlarla karşılaştır.',
+      },
+    ],
+  },
 };
